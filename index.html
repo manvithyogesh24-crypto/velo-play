@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELO PLAY | Stream the Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.8), 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .movie-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center">
+        <div
+            class="text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+            VELO<span class="text-white">PLAY</span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+            <a href="#live-tv" class="hover:text-cyan-400 transition">Live TV</a>
+            <a href="#movies" class="hover:text-cyan-400 transition">Movies</a>
+            <a href="#my-list" class="hover:text-cyan-400 transition">My List</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <i class="fas fa-search cursor-pointer hover:text-cyan-400 transition"></i>
+
+            <button onclick="handleJoinNow()"
+                class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-2 rounded-full font-bold hover:opacity-90 transition shadow-lg text-sm">
+                Join Now
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        function handlePlayNow() {
+            alert('Play button clicked! Streaming the current featured content...');
+        }
+
+        function handleAddToList() {
+            alert('Added to your watchlist! You can view it in "My List" section.');
+        }
+
+        function handleJoinNow() {
+            alert('Welcome! Join our premium membership to unlock unlimited streaming.');
+        }
+    </script>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center px-10 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=1920&q=80"
+                class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl">
+            <span
+                class="bg-purple-600/30 text-purple-400 border border-purple-500/50 px-3 py-1 rounded text-sm font-bold uppercase tracking-widest">Trending
+                Now</span>
+            <h1 class="text-7xl font-bold mt-4 neon-glow">NEON <br> NIGHTS</h1>
+            <p class="mt-6 text-gray-300 text-lg leading-relaxed">In a city that never sleeps, the code is the only law.
+                Experience the most anticipated sci-fi thriller of the year exclusively on VeloPlay.</p>
+
+            <div class="mt-8 flex space-x-4">
+                <button
+                    class="bg-white text-black px-8 py-3 rounded font-bold flex items-center hover:bg-cyan-400 transition">
+                    <i class="fas fa-play mr-2"></i> Play Now
+                </button>
+                <button class="glass px-8 py-3 rounded font-bold flex items-center hover:bg-white/10 transition">
+                    <i class="fas fa-plus mr-2"></i> Add to List
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOOD SELECTOR -->
+    <section class="py-10 px-10 relative -mt-20 z-20">
+        <div class="glass p-6 rounded-2xl flex flex-wrap items-center justify-between shadow-2xl">
+            <div>
+                <h3 class="font-bold text-xl">What's your vibe today?</h3>
+                <p class="text-sm text-gray-400">AI re-colors the world based on your mood.</p>
+            </div>
+            <div class="flex space-x-3 mt-4 lg:mt-0">
+                <button
+                    class="px-5 py-2 rounded-full border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white transition">🔥
+                    Adrenaline</button>
+                <button
+                    class="px-5 py-2 rounded-full border border-cyan-500 text-cyan-500 hover:bg-cyan-500 hover:text-white transition">❄️
+                    Chill Out</button>
+                <button
+                    class="px-5 py-2 rounded-full border border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white transition">💖
+                    Romantic</button>
+                <button
+                    class="px-5 py-2 rounded-full border border-green-500 text-green-500 hover:bg-green-500 hover:text-white transition">🧩
+                    Mind-Bend</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTINUE WATCHING -->
+    <section class="py-12 px-10">
+        <h2 class="text-2xl font-bold mb-8 flex items-center">
+            <span class="w-2 h-8 bg-cyan-500 mr-3 rounded-full"></span>
+            Continue Watching
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 overflow-x-auto">
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Interstellar Journey</h4>
+                    <p class="text-xs text-cyan-400">98% Match • Sci-Fi</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Interstellar Journey</h4>
+                    <p class="text-xs text-cyan-400 mt-1">⭐ 9.8/10 • Sci-Fi</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Dark Echoes</h4>
+                    <p class="text-xs text-cyan-400">96% Match • Thriller</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Dark Echoes</h4>
+                    <p class="text-xs text-cyan-400 mt-1">⭐ 9.6/10 • Thriller</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="MV5BMzg0M2Y0NTItMDM1My00ZDAxLTkyOWItMWE4NDNiYWRmYjA4XkEyXkFqcGdeQXVyNjMwMjk0MTQ@._V1_FMjpg_UX1000_.jpg"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Endless Summer</h4>
+                    <p class="text-xs text-cyan-400">94% Match • Romance</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Endless Summer</h4>
+                    <p class="text-xs text-cyan-400 mt-1">⭐ 9.4/10 • Romance</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="OIP (2).jpg" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Quantum Leap</h4>
+                    <p class="text-xs text-cyan-400">92% Match • Sci-Fi</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Quantum Leap</h4>
+                    <p class="text-xs text-cyan-400 mt-1">⭐ 9.2/10 • Sci-Fi</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="hqdefault.jpg" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Midnight Chase</h4>
+                    <p class="text-xs text-cyan-400">95% Match • Action</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Midnight Chase</h4>
+                    <p class="text-xs text-cyan-400 mt-1">⭐ 9.5/10 • Action</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THRILLER MOVIES -->
+    <section class="py-12 px-10">
+        <h2 class="text-2xl font-bold mb-8 flex items-center">
+            <span class="w-2 h-8 bg-red-500 mr-3 rounded-full"></span>
+            Thriller & Mystery
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <div class="movie-card relative group">
+                <img src="Whispers-in-the-Dark.webp" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Whispers in the Dark</h4>
+                    <p class="text-xs text-red-400">95% Match • Thriller</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Whispers in the Dark</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.5/10 • Thriller</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Hidden Secrets</h4>
+                    <p class="text-xs text-red-400">94% Match • Thriller</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Hidden Secrets</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.4/10 • Thriller</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">The Vanishing</h4>
+                    <p class="text-xs text-red-400">96% Match • Mystery</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">The Vanishing</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.6/10 • Mystery</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="cold-case-files-tv-poster.avif" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Cold Case Files</h4>
+                    <p class="text-xs text-red-400">92% Match • Thriller</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Cold Case Files</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.2/10 • Thriller</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Guilty Secrets</h4>
+                    <p class="text-xs text-red-400">98% Match • Thriller</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Guilty Secrets</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.8/10 • Thriller</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROMANCE MOVIES -->
+    <section class="py-12 px-10">
+        <h2 class="text-2xl font-bold mb-8 flex items-center">
+            <span class="w-2 h-8 bg-pink-500 mr-3 rounded-full"></span>
+            Romantic Films
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <div class="movie-card relative group">
+                <img src="OIP (3).jpg" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Under the Stars</h4>
+                    <p class="text-xs text-pink-400">93% Match • Romance</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Under the Stars</h4>
+                    <p class="text-xs text-pink-400 mt-1">⭐ 9.3/10 • Romance</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Love's Promise</h4>
+                    <p class="text-xs text-pink-400">94% Match • Romance</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Love's Promise</h4>
+                    <p class="text-xs text-pink-400 mt-1">⭐ 9.4/10 • Romance</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="3729349.webp" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Heartbeat</h4>
+                    <p class="text-xs text-pink-400">91% Match • Romance</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Heartbeat</h4>
+                    <p class="text-xs text-pink-400 mt-1">⭐ 9.1/10 • Romance</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Sunset Love</h4>
+                    <p class="text-xs text-pink-400">95% Match • Romance</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Sunset Love</h4>
+                    <p class="text-xs text-pink-400 mt-1">⭐ 9.5/10 • Romance</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="MV5BNWVhMmViYTAtZmU0OC00NDdjLWE1MWUtMzcwNzRiODVlZWM4XkEyXkFqcGc@._V1_.jpg"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Second Chances</h4>
+                    <p class="text-xs text-pink-400">92% Match • Romance</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Second Chances</h4>
+                    <p class="text-xs text-pink-400 mt-1">⭐ 9.2/10 • Romance</p>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- LIVE TV -->
+    <section id="live-tv" class="py-12 px-10">
+        <h2 class="text-2xl font-bold mb-8 flex items-center">
+            <span class="w-2 h-8 bg-red-600 mr-3 rounded-full"></span>
+            Live TV Channels
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <div class="movie-card relative group">
+                <img src="bf503e156121869.63616f793c1dd.jpg" class="rounded-lg h-64 w-full object-cover">
+                <div class="live-badge">LIVE</div>
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Sports Central</h4>
+                    <p class="text-xs text-red-400">Cricket • Live Now</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Sports Central</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.7/10 • Cricket</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div class="live-badge">LIVE</div>
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">News Tonight</h4>
+                    <p class="text-xs text-red-400">News • Live Now</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">News Tonight</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 8.9/10 • News</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="afro-beat-event-poster-template_776057-500.jpg" class="rounded-lg h-64 w-full object-cover">
+                <div class="live-badge">LIVE</div>
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Music Beats</h4>
+                    <p class="text-xs text-red-400">Music • Live Now</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Music Beats</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.6/10 • Music</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="MV5BYThiYjdiZjktMzAxOS00OTE2LTg4YTMtMjg4YmZmM2FlOTgwXkEyXkFqcGc@._V1_.jpg"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div class="live-badge">LIVE</div>
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Comedy Hour</h4>
+                    <p class="text-xs text-red-400">Comedy • Live Now</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Comedy Hour</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.4/10 • Comedy</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div class="live-badge">LIVE</div>
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-4 rounded-lg">
+                    <h4 class="font-bold">Drama Series</h4>
+                    <p class="text-xs text-red-400">Drama • Live Now</p>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Drama Series</h4>
+                    <p class="text-xs text-red-400 mt-1">⭐ 9.5/10 • Drama</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MY LIST -->
+    <section id="my-list" class="py-12 px-10">
+        <h2 class="text-2xl font-bold mb-8 flex items-center">
+            <span class="w-2 h-8 bg-purple-500 mr-3 rounded-full"></span>
+            Your Watchlist
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-4 rounded-lg">
+                    <div class="text-right">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Interstellar Journey</h4>
+                        <p class="text-xs text-purple-400">98% Match • Sci-Fi</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Interstellar Journey</h4>
+                    <p class="text-xs text-purple-400 mt-1">⭐ 9.8/10 • Sci-Fi</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="bulletstorm-button-01-1641279414978.jpg" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-4 rounded-lg">
+                    <div class="text-right">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Bullet Storm</h4>
+                        <p class="text-xs text-purple-400">97% Match • Action</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Bullet Storm</h4>
+                    <p class="text-xs text-purple-400 mt-1">⭐ 9.7/10 • Action</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="OIP (3).jpg" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-4 rounded-lg">
+                    <div class="text-right">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Under the Stars</h4>
+                        <p class="text-xs text-purple-400">93% Match • Romance</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Under the Stars</h4>
+                    <p class="text-xs text-purple-400 mt-1">⭐ 9.3/10 • Romance</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="Whispers-in-the-Dark.webp" class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-4 rounded-lg">
+                    <div class="text-right">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Whispers in the Dark</h4>
+                        <p class="text-xs text-purple-400">95% Match • Thriller</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Whispers in the Dark</h4>
+                    <p class="text-xs text-purple-400 mt-1">⭐ 9.5/10 • Thriller</p>
+                </div>
+            </div>
+            <div class="movie-card relative group">
+                <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=400&q=80"
+                    class="rounded-lg h-64 w-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-4 rounded-lg">
+                    <div class="text-right">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Hidden Secrets</h4>
+                        <p class="text-xs text-purple-400">94% Match • Thriller</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <h4 class="font-semibold text-white">Hidden Secrets</h4>
+                    <p class="text-xs text-purple-400 mt-1">⭐ 9.4/10 • Thriller</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black/40 border-t border-white/10 py-12 px-10 mt-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-bold mb-4">Company</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">About Us</span>
+                                <p class="text-xs text-gray-500 mt-1">Learn more about VELOPLAY's mission to
+                                    revolutionize streaming entertainment worldwide.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Careers</span>
+                                <p class="text-xs text-gray-500 mt-1">Join our innovative team and help shape the future
+                                    of digital entertainment.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Press</span>
+                                <p class="text-xs text-gray-500 mt-1">Access press releases, media kits, and the latest
+                                    news about VELOPLAY.</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Support</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Help Center</span>
+                                <p class="text-xs text-gray-500 mt-1">Find answers to common questions and
+                                    troubleshooting guides for technical issues.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Contact Us</span>
+                                <p class="text-xs text-gray-500 mt-1">Get in touch with our customer support team.
+                                    Available 24/7 to assist you.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">FAQ</span>
+                                <p class="text-xs text-gray-500 mt-1">Frequently asked questions about subscriptions,
+                                    features, and billing.</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Legal</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Privacy</span>
+                                <p class="text-xs text-gray-500 mt-1">Learn how we protect your personal data and
+                                    respect your privacy rights.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Terms</span>
+                                <p class="text-xs text-gray-500 mt-1">Review our terms of service and user agreements
+                                    for VELOPLAY membership.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-cyan-400 transition block">
+                                <span class="font-semibold">Cookies</span>
+                                <p class="text-xs text-gray-500 mt-1">Understand how we use cookies to enhance your
+                                    browsing experience.</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Follow Us</h3>
+                    <p class="text-sm text-gray-400 mb-4">Stay connected with VELOPLAY on social media for updates and
+                        exclusive content.</p>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" title="Facebook"
+                            class="text-gray-400 hover:text-cyan-400 transition text-xl flex items-center justify-center w-10 h-10 rounded-full hover:bg-cyan-400/10">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" title="Twitter"
+                            class="text-gray-400 hover:text-cyan-400 transition text-xl flex items-center justify-center w-10 h-10 rounded-full hover:bg-cyan-400/10">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" title="Instagram"
+                            class="text-gray-400 hover:text-cyan-400 transition text-xl flex items-center justify-center w-10 h-10 rounded-full hover:bg-cyan-400/10">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        <p><strong>Email:</strong> support@veloplay.com</p>
+                        <p class="mt-2"><strong>Phone:</strong> 1-800-VELO-PLAY</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 VELOPLAY. All rights reserved. | Streaming Entertainment Solutions</p>
+                <p class="mt-2 text-xs">Made with passion for entertainment lovers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
